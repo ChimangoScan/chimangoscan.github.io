@@ -1,0 +1,79 @@
+/* Chapter I: one Dockerfile line, a tower of someone else's layers, and alpine's shared flawed layer. */
+#heranca.capitulo-largo > .ch {
+  --fw: min(clamp(1240px, 62vw, 1640px), 92vw);   /* wider than the column on big monitors, centred on the page */
+  justify-self: start;
+  width: var(--fw);
+  margin: 0 0 0 calc((100% - var(--fw)) / 2);
+}
+.ch-palco { position: relative; }
+.ch-vista { position: relative; }
+.ch-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ch-preparando .ch-svg { visibility: hidden; }
+
+.ch-svg text { font-family: var(--serif); fill: var(--nanquim); font-size: var(--f); font-variant-numeric: lining-nums tabular-nums; }
+.ch-moldura { fill: none; stroke: var(--regua); stroke-width: 1; }
+
+/* boxes: three faces with engraver's hatching */
+.ch-svg .fa { fill: var(--papel); stroke: var(--nanquim); stroke-width: 1; stroke-linejoin: round; }
+.ch-svg .ha { fill: none; stroke: var(--nanquim); stroke-width: 0.7; }
+.ch-svg .hl { opacity: 0.55; }
+.ch-svg .hr { opacity: 0.95; }
+.ch-svg .ht { opacity: 0.4; }
+.ch-svg .verm .fa { fill: #f1d3ca; stroke: var(--vermelho); }
+.ch-svg .verm .ha { stroke: var(--vermelho); }
+.ch-svg .tinta .ha { stroke: var(--vermelho); }
+.ch-svg .tile .fa { fill: var(--papel-fundo); }
+.ch-svg .tile .ha { opacity: 0.6; }
+.ch-trinca { fill: none; stroke: #7d1b1f; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: butt; }
+
+/* the Dockerfile card */
+.ch-cartao-r { fill: rgba(255, 252, 244, 0.7); stroke: var(--nanquim); stroke-width: 1.3; }
+.ch-cartao-i { fill: none; stroke: var(--regua); stroke-width: 1; }
+.ch-calha { stroke: var(--regua); stroke-width: 1; }
+.ch-svg .ch-cod { font-family: var(--mono); fill: var(--nanquim); font-variant-numeric: normal; }
+.ch-svg .ch-kw { font-weight: 700; }
+.ch-svg .ch-n { font-family: var(--mono); fill: var(--sepia); font-size: calc(var(--f) * 0.9); text-anchor: middle; }
+.ch-cursor { fill: var(--nanquim); opacity: 0.9; }
+.ch-cursor.ch-pisca { animation: ch-pisca 1.05s steps(1) 5 forwards; }
+@keyframes ch-pisca { 0%, 100% { opacity: 0.9; } 50% { opacity: 0; } }
+.ch-svg .ch-tit { fill: var(--sepia); font-variant: small-caps; letter-spacing: 0.08em; font-size: calc(var(--f) * 1.02); }
+
+/* arrow */
+.ch-seta-l { fill: none; stroke: var(--sepia); stroke-width: 1.3; }
+.ch-seta-p { fill: none; stroke: var(--sepia); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* labels */
+.ch-svg .ch-nota { font-style: italic; fill: var(--sepia); font-size: calc(var(--f) * 0.95); }
+.ch-svg .ch-falha { font-style: italic; fill: var(--vermelho); font-size: calc(var(--f) * 0.95); }
+.ch-svg .ch-alpine { font-family: var(--mono); font-size: calc(var(--f) * 1.15); fill: var(--nanquim); }
+.ch-lider { fill: none; stroke: var(--sepia); stroke-width: 1; stroke-dasharray: 3 3; }
+.ch-lider-v { stroke: var(--vermelho); }
+.ch-svg .ch-nota, .ch-svg .ch-falha, .ch-svg .ch-alpine, .ch-svg .ch-prod-t {
+  paint-order: stroke; stroke: var(--papel); stroke-width: 5px; stroke-linejoin: round;
+}
+.ch-selo rect { fill: none; stroke: var(--regua); stroke-width: 1; }
+.ch-svg .ch-selo text { font-style: normal; font-variant: small-caps; letter-spacing: 0.1em; fill: var(--sepia); font-size: calc(var(--f) * 0.88); }
+
+/* the ribbon of pulls */
+.ch-rib { fill: none; stroke: var(--nanquim); stroke-width: 1.3; }
+.ch-rib-p { fill: var(--nanquim); }
+.ch-rib-p-i { fill: none; stroke: var(--papel); stroke-width: 1.1; }
+.ch-rib-hatch { fill: none; stroke: var(--nanquim); stroke-width: 1.1; opacity: 0.8; }
+.ch-vm { stroke: var(--vermelho); }
+.ch-rib-p.ch-vm { fill: var(--vermelho); }
+.ch-vm-h { stroke: var(--vermelho); opacity: 1; }
+.ch-colchete-l { fill: none; stroke: var(--vermelho); stroke-width: 1.5; }
+.ch-svg .ch-total-a { fill: var(--vermelho); font-style: italic; font-size: calc(var(--f) * 1.08); }
+.ch-svg .ch-total-n { fill: var(--vermelho); font-weight: 650; font-size: calc(var(--f) * 1.9); }
+.ch-svg .ch-nn-n { font-weight: 650; font-size: calc(var(--f) * 1.45); }
+.ch-svg .ch-nn-u { font-size: calc(var(--f) * 1.05); }
+.ch-svg .ch-nd { fill: var(--sepia); font-style: italic; font-size: calc(var(--f) * 0.95); }
+
+.ch-replay {
+  position: absolute; right: 26px; top: 22px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--serif); font-size: 0.78em;
+  padding: 0.45em 0.8em; background: transparent; border: 1px solid var(--regua); color: var(--sepia); border-radius: 3px; cursor: pointer;
+}
+.ch-replay:hover { color: var(--nanquim); border-color: var(--nanquim); }
+.ch-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ch-legenda { text-align: center; }

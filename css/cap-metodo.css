@@ -1,0 +1,129 @@
+/* Chapter III, "How we traced the family": four engraved plates on one ground line. */
+
+/* the plate is wider than the text column, up to 1700px, and centred on it */
+figure.cm {
+  margin: 0 calc((100% - min(1700px, 96vw)) / 2);
+  min-width: 0;
+  container-type: inline-size;
+}
+.cm-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.cm-placa {
+  position: relative;
+  padding: clamp(14px, 1.5cqi, 26px) clamp(8px, 1.2cqi, 22px) 12px;
+  border: 1px solid var(--regua); outline: 1px solid var(--regua); outline-offset: -7px;
+  background: rgba(255, 253, 246, 0.42);
+}
+.cm-paineis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cm-painel { position: relative; min-width: 0; padding: 0 0.25em; }
+
+/* header of a plate: the numeral, the name, a replay button */
+.cm-cab { display: flex; align-items: baseline; gap: 0.55em; padding: 0.15em 0.5em 0; min-height: 2.2em; }
+.cm-num {
+  flex: none; min-width: 1.9em; text-align: center; font-variant: small-caps; letter-spacing: 0.12em;
+  color: var(--papel); background: var(--nanquim); border-radius: 2px; font-size: 0.82em; line-height: 1.5; padding: 0 0.35em;
+  box-shadow: 0 0 0 2px var(--papel), 0 0 0 3px var(--regua);
+}
+.cm-cab h3 { margin: 0; font-size: 1.3em; line-height: 1.1; font-weight: 600; }
+.cm-redo {
+  margin-left: auto; align-self: center; width: 1.9em; height: 1.9em; padding: 0; display: grid; place-items: center;
+  border: 1px solid var(--regua); border-radius: 50%; background: transparent; color: var(--sepia); cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.cm-redo:hover { color: var(--nanquim); border-color: var(--nanquim); background: rgba(246, 245, 238, 0.8); }
+
+.cm-desenho svg { display: block; width: 100%; height: auto; }
+
+/* what the plate says in words: one big number, one short sentence, the small numbers */
+.cm-leg { padding: 0.4em 0.5em 0; opacity: 0; transform: translateY(6px); transition: opacity 0.6s, transform 0.6s; }
+.cm-ligado .cm-leg { opacity: 1; transform: none; }
+.cm-grande { margin: 0; line-height: 1.2; }
+.cm-grande b { display: block; font-size: 1.85em; line-height: 1.04; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.005em; }
+.cm-grande sup { font-size: 0.6em; vertical-align: 0.5em; line-height: 0; }
+.cm-grande span { display: block; font-style: italic; color: var(--sepia); font-size: 0.88em; margin-top: 0.1em; }
+.cm-grande-vm b { color: var(--vermelho); }
+.cm-frase { margin: 0.45em 0 0; font-size: 0.88em; line-height: 1.38; max-width: 28em; }
+.cm-miudos { list-style: none; margin: 0.55em 0 0; padding: 0.45em 0 0; border-top: 1px solid var(--regua); font-size: 0.82em; line-height: 1.35; color: var(--sepia); display: grid; gap: 0.2em; }
+.cm-miudos b { font-weight: 650; color: var(--nanquim); font-variant-numeric: lining-nums tabular-nums; }
+.cm-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.cm-pe { display: flex; align-items: center; justify-content: space-between; gap: 1em; margin-top: 1em; padding: 0.7em 0.6em 0; border-top: 1px solid var(--regua); }
+.cm-selo { margin: 0; font-size: 0.78em; font-style: italic; color: var(--sepia); }
+.cm-replay {
+  flex: none; display: inline-flex; align-items: center; gap: 0.45em; font-family: var(--serif); font-size: 0.82em; line-height: 1;
+  padding: 0.55em 0.9em; background: transparent; border: 1px solid var(--regua); color: var(--sepia); border-radius: 3px; cursor: pointer;
+}
+.cm-replay:hover { color: var(--nanquim); border-color: var(--nanquim); }
+
+.cm-dica {
+  position: absolute; z-index: 6; max-width: 17em; padding: 0.4em 0.75em; font-size: 0.8em; line-height: 1.3;
+  background: var(--nanquim); color: var(--papel); border-radius: 3px; pointer-events: none;
+}
+.cm-dica[hidden] { display: none; }
+
+/* the drawing */
+/* butt caps on purpose: a line drawn to 0% by DrawSVG must leave no dot behind */
+.cm svg .t { fill: none; stroke: var(--nanquim); stroke-width: 1.05; stroke-linecap: butt; stroke-linejoin: round; }
+.cm svg .t2 { fill: none; stroke: var(--nanquim); stroke-width: 0.65; stroke-linecap: butt; stroke-linejoin: round; }
+.cm svg .t3 { fill: none; stroke: var(--sepia); stroke-width: 0.55; stroke-linecap: butt; stroke-linejoin: round; }
+.cm .cm-base { opacity: 0.35; }
+.cm .cm-fp { fill: var(--papel); }
+.cm .cm-fi { fill: var(--nanquim); }
+.cm .cm-hl { stroke: var(--nanquim); stroke-width: 0.6; fill: none; }
+.cm .cm-hr { stroke: var(--vermelho); stroke-width: 0.7; fill: none; }
+.cm .cm-fina { stroke-width: 0.5; opacity: 0.7; }
+.cm .cm-ponto { fill: var(--nanquim); }
+.cm .cm-pip { stroke: var(--papel); stroke-width: 1; }
+.cm .cm-med { stroke: var(--nanquim); stroke-width: 0.6; }
+.cm .cm-gig { stroke: var(--nanquim); stroke-width: 1; }
+.cm .cm-raiz { fill: var(--papel); stroke: var(--nanquim); stroke-width: 1.2; }
+.cm .cm-ouro { fill: none; stroke: var(--ouro); stroke-width: 1.7; }
+.cm .cm-ouro.cm-cheio { fill: var(--papel); }
+.cm .cm-lig { stroke-width: 0.6; }
+.cm .cm-tx { font-family: var(--serif); font-style: italic; font-size: 12.5px; fill: var(--sepia); }
+.cm .cm-mono { font-family: var(--mono); font-size: 11px; fill: var(--nanquim); }
+.cm .cm-pq { font-size: 10.5px; }
+.cm .cm-forte { fill: var(--nanquim); }
+.cm .cm-tx.cm-forte { font-weight: 600; }
+.cm .cm-nome { font-size: 14px; }
+.cm .cm-halo { paint-order: stroke; stroke: var(--papel); stroke-width: 3.2px; stroke-linejoin: round; }
+
+/* layers */
+.cm .cm-top { fill: var(--papel); stroke: var(--nanquim); stroke-width: 0.9; stroke-linejoin: round; }
+.cm .cm-lado { stroke: var(--nanquim); stroke-width: 0.9; stroke-linejoin: round; }
+.cm .cm-frente { stroke: var(--nanquim); stroke-width: 1; }
+.cm .cm-fant path { stroke-dasharray: 2 2; }
+
+/* exposure */
+.cm .cm-no { stroke: var(--nanquim); stroke-width: 0.8; }
+.cm .cm-tronco { stroke-width: 1.8; }
+.cm .cm-disco { stroke: var(--nanquim); stroke-width: 1.1; }
+.cm .cm-miolo { fill: var(--nanquim); }
+
+/* scan */
+.cm .cm-trilho { stroke-dasharray: 3 4; }
+.cm .cm-lente { cursor: help; }
+.cm .cm-lente-fundo { fill: var(--papel); stroke: var(--nanquim); stroke-width: 1.1; }
+.cm .cm-icone { fill: none; stroke: var(--nanquim); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.cm .cm-icone-d { stroke-width: 1.05; }
+.cm .cm-feixe { fill: none; stroke: var(--nanquim); stroke-width: 1.2; stroke-linecap: butt; }
+.cm .cm-vm-p { fill: var(--vermelho); }
+.cm .cm-maq-c { fill: var(--papel); stroke: var(--nanquim); stroke-width: 0.8; }
+.cm .cm-maq-l { fill: none; stroke: var(--nanquim); stroke-width: 0.6; }
+.cm .cm-arco { fill: none; stroke: var(--nanquim); stroke-width: 3; }
+.cm .cm-zona { fill: transparent; cursor: help; }
+.cm .cm-instr, .cm .cm-dados { cursor: help; }
+.cm [tabindex]:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 4px; border-radius: 2px; }
+
+/* the plates in a row on wide screens, two by two on a narrower plate, one column on a phone */
+@container (max-width: 1179px) {
+  .cm-paineis { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(8px, 2cqi, 24px); }
+  .cm-painel:nth-child(2) .cm-seta, .cm-painel:nth-child(4) .cm-seta { display: none; }
+}
+@container (max-width: 640px) {
+  .cm-paineis { grid-template-columns: 1fr; }
+  .cm-seta { display: none; }
+  .cm-pe { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-leg { opacity: 1; transform: none; }
+}

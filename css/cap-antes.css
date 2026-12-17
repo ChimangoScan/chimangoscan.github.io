@@ -1,0 +1,85 @@
+/* Chapter II: studies as columns of scanner lenses on an engraved plate. */
+#antes.capitulo-largo > .ca {
+  --fw: min(clamp(1240px, 62vw, 1640px), 92vw);   /* wider than the column on big monitors, centred on the page */
+  justify-self: start;
+  width: var(--fw);
+  margin: 0 0 0 calc((100% - var(--fw)) / 2);
+}
+.ca-palco { position: relative; }
+.ca-vista { position: relative; }
+.ca-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ca-preparando .ca-svg, .ca-preparando .ca-hits { visibility: hidden; }
+
+.ca-svg text { font-family: var(--serif); fill: var(--nanquim); font-size: var(--f); font-variant-numeric: lining-nums tabular-nums; }
+.ca-moldura { fill: none; stroke: var(--regua); stroke-width: 1; }
+
+/* axes */
+.ca-eixo { stroke: var(--nanquim); stroke-width: 1.3; fill: none; }
+.ca-marca { stroke: var(--nanquim); stroke-width: 1; }
+.ca-grade { stroke: var(--regua); stroke-width: 0.9; stroke-dasharray: 1 6; stroke-linecap: round; }
+.ca-svg .ca-tick { fill: var(--sepia); font-size: calc(var(--f) * 0.9); }
+.ca-svg .ca-tick-y { font-size: calc(var(--f) * 0.95); }
+.ca-svg .ca-tit { fill: var(--sepia); font-style: italic; font-size: calc(var(--f) * 0.95); }
+
+/* the empty zone */
+.ca-hach { fill: none; stroke: var(--regua); stroke-width: 0.8; }
+.ca-zona-borda { fill: none; stroke: var(--sepia); stroke-width: 1; stroke-dasharray: 6 5; opacity: 0.75; }
+.ca-svg .ca-vazio { font-style: italic; font-size: calc(var(--f) * 1.2); fill: var(--sepia); }
+.ca-svg .ca-nome, .ca-svg .ca-num, .ca-svg .ca-cota-t, .ca-svg .ca-vazio {
+  paint-order: stroke; stroke: var(--papel); stroke-width: 5px; stroke-linejoin: round;
+}
+
+/* dimension lines */
+.ca-cota-l { fill: none; stroke: var(--sepia); stroke-width: 1; }
+.ca-svg .ca-cota-t { fill: var(--sepia); font-style: italic; font-size: calc(var(--f) * 0.95); }
+
+/* studies */
+.ca-est { transition: opacity 0.25s; }
+.ca-com-foco .ca-est:not(.ca-foco) { opacity: 0.3; }
+.ca-fio { stroke: var(--nanquim); stroke-width: 1.1; }
+.ca-fio-nos { stroke: var(--ouro); stroke-width: 1.6; }
+.ca-lider { stroke: var(--sepia); stroke-width: 1; }
+.ca-l-c { fill: var(--nanquim); }
+.ca-l-i { fill: none; stroke: var(--papel); stroke-width: 1.1; }
+.ca-l-o { fill: var(--papel); }
+.ca-anel { fill: none; stroke: var(--ouro); stroke-width: 2.4; }
+.ca-lente-nos .ca-l-c { fill: var(--nanquim); }
+.ca-svg .ca-nome { font-style: italic; }
+.ca-svg .ca-nome-nos { font-style: normal; font-weight: 650; font-size: calc(var(--f) * 1.2); }
+.ca-svg .ca-num { fill: var(--sepia); font-size: calc(var(--f) * 0.92); }
+/* reduced motion: the finished picture, with no empty-zone label left over */
+.ca-estatico .ca-vazio { display: none; }
+.ca-estatico .ca-zona { opacity: 0.55; }
+.ca-svg .ca-num-nos { fill: var(--nanquim); font-weight: 600; font-size: calc(var(--f) * 1.02); }
+.ca-pt { transition: filter 0.2s; }
+.ca-foco .ca-pt { filter: drop-shadow(0 0 3px rgba(201, 149, 47, 0.8)); }
+
+/* hit areas and tip */
+.ca-hits { position: absolute; inset: 0; pointer-events: none; }
+.ca-hit { position: absolute; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 14px; pointer-events: auto; }
+.ca-hit:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
+.ca-dica {
+  position: absolute; z-index: 5; pointer-events: none;
+  transform: translate(-50%, calc(-100% - 22px));
+  display: grid; gap: 0.15em; min-width: 12em; max-width: 21em;
+  padding: 0.55em 0.9em 0.6em; font-size: 0.82em; line-height: 1.3; color: var(--nanquim);
+  background: var(--papel); border: 1px solid var(--nanquim); outline: 1px solid var(--regua); outline-offset: 3px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ca-dica[hidden] { display: none; }
+.ca-dica b { font-weight: 650; }
+.ca-dica-o { color: var(--sepia); font-style: italic; }
+.ca-dica-esq { transform: translate(-82%, calc(-100% - 22px)); }
+
+.ca-replay {
+  position: absolute; right: 26px; top: 22px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--serif); font-size: 0.78em;
+  padding: 0.45em 0.8em; background: transparent; border: 1px solid var(--regua); color: var(--sepia); border-radius: 3px; cursor: pointer;
+}
+.ca-replay:hover { color: var(--nanquim); border-color: var(--nanquim); }
+.ca-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ca-legenda { text-align: center; }
+
+@media (max-width: 719px) {
+  .ca-dica { font-size: 0.74em; }
+}

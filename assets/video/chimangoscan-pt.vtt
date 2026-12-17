@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.698 --> 00:00:03.883
+Vulnerabilidades, segredos e configuração insegura
+
+00:00:03.883 --> 00:00:06.381
+nas imagens de maior exposição do Docker Hub.
+
+00:00:08.542 --> 00:00:10.848
+Quando alguém escreve FROM python no Dockerfile,
+
+00:00:11.234 --> 00:00:14.994
+o que vai para produção é uma imagem que outra pessoa publicou no Docker Hub.
+
+00:00:16.906 --> 00:00:20.365
+E essa imagem herda tudo da base, inclusive as falhas.
+
+00:00:20.943 --> 00:00:24.258
+O alpine tem 11,8 bilhões de pulls próprios,
+
+00:00:24.260 --> 00:00:28.055
+e as imagens construídas sobre ele somam mais 71 bilhões.
+
+00:00:29.638 --> 00:00:33.650
+Até aqui, quem mediu o Docker Hub em escala usou um scanner só.
+
+00:00:34.228 --> 00:00:38.228
+E quem comparou scanners olhou poucas centenas de imagens, no máximo.
+
+00:00:39.376 --> 00:00:41.778
+O ChimangoScan cruza as duas coisas.
+
+00:00:42.355 --> 00:00:45.430
+Um crawler em Go percorreu praticamente todo o Docker Hub:
+
+00:00:45.720 --> 00:00:51.632
+12,7 milhões de repositórios, com 663,8 bilhões de pulls.
+
+00:00:53.112 --> 00:00:58.797
+Depois, reconstruiu o grafo de camadas: 54 milhões de ligações entre camadas,
+
+00:00:58.797 --> 00:01:01.812
+que mostram qual imagem foi construída sobre qual.
+
+00:01:03.196 --> 00:01:07.475
+Com o grafo, cada imagem ganha uma nota de exposição: os pulls dela,
+
+00:01:07.475 --> 00:01:10.586
+mais os de todas as imagens que herdam as suas camadas.
+
+00:01:12.084 --> 00:01:16.195
+As 52.895 imagens de maior exposição,
+
+00:01:16.195 --> 00:01:21.793
+que respondem por 84,7% de todos os pulls, passaram por seis scanners.
+
+00:01:22.371 --> 00:01:24.784
+Foram 170 milhões de achados.
+
+00:01:26.376 --> 00:01:32.143
+Vulnerabilidade conhecida é quase regra: aparece em 96,3% das imagens.
+
+00:01:32.720 --> 00:01:39.605
+93,4% têm pelo menos uma crítica, e 98% têm alguma configuração insegura.
+
+00:01:41.196 --> 00:01:43.310
+Mas a conta depende de quem mede.
+
+00:01:43.886 --> 00:01:47.430
+Das 80,7 milhões de vulnerabilidades distintas,
+
+00:01:47.492 --> 00:01:53.559
+só 2,7% aparecem nos três scanners, e 66,8% em um só.
+
+00:01:54.852 --> 00:01:59.128
+O melhor scanner, sozinho, acha 66,9%.
+
+00:01:59.706 --> 00:02:03.995
+Quem confia numa ferramenta só deixa passar uma vulnerabilidade em cada três.
+
+00:02:05.592 --> 00:02:07.333
+Com segredos é o contrário.
+
+00:02:07.910 --> 00:02:13.016
+O TruffleHog acusa segredo em 76,9% das imagens, mas,
+
+00:02:13.030 --> 00:02:18.580
+conferindo à mão 1.100 detecções, 99,7% não eram credenciais.
+
+00:02:20.172 --> 00:02:26.275
+E uma única falha no zlib aparece em imagens que somam 47,3% de toda a exposição,
+
+00:02:26.326 --> 00:02:29.448
+e chega a 1,13 milhão de imagens derivadas.
+
+00:02:30.932 --> 00:02:34.716
+Mesmo assim, as imagens mais usadas não são mais seguras:
+
+00:02:34.766 --> 00:02:37.757
+a exposição não prevê o quanto uma imagem é vulnerável.
+
+00:02:39.244 --> 00:02:45.227
+Na prática, use pelo menos dois scanners no CI, corrija primeiro as bases de maior exposição,
+
+00:02:45.290 --> 00:02:47.968
+e confirme um segredo antes de barrar um deploy.
+
+00:02:49.552 --> 00:02:53.756
+O pipeline e os 283 gigabytes de dados são abertos.
+
+00:02:54.334 --> 00:02:57.024
+ChimangoScan, o artigo está no arXiv.

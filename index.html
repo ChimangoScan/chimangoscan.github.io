@@ -4,493 +4,221 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vulnerabilities, Secrets and Misconfiguration in the Highest-Exposure Docker Hub Images</title>
-<meta name="description" content="ChimangoScan crawled 12,716,568 Docker Hub repositories and scanned the 52,895 highest-exposure images with six scanners. 96.3% carry a known vulnerability, and 66.8% of distinct vulnerabilities are seen by only one of three scanners.">
-<meta name="author" content="Cristhian Kapelinski, Beatriz Machado, Diego Kreutz">
-<meta name="theme-color" content="#e8ecf1">
-
-<meta property="og:type" content="article">
+<meta name="description" content="ChimangoScan crawled 12.7 million Docker Hub repositories, built the layer graph, and scanned the 52,895 highest-exposure images with six scanners. 96.3% carry a known vulnerability, and only 2.7% of distinct vulnerabilities are reported by all three vulnerability scanners.">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Vulnerabilities, Secrets and Misconfiguration in the Highest-Exposure Docker Hub Images">
-<meta property="og:description" content="ChimangoScan scanned the 52,895 Docker Hub images that 84.7% of all recorded pulls depend on, with six scanners instead of one.">
+<meta property="og:description" content="Built on someone else's image, you inherit its flaws. A six-scanner measurement of the 52,895 highest-exposure Docker Hub images (arXiv:2608.02669).">
 <meta property="og:url" content="https://chimangoscan.github.io/chimangoscan-page/">
 <meta property="og:image" content="https://chimangoscan.github.io/chimangoscan-page/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ChimangoScan — a six-scanner measurement of the highest-exposure Docker Hub images.">
-<meta property="og:site_name" content="ChimangoScan">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Vulnerabilities, Secrets and Misconfiguration in the Highest-Exposure Docker Hub Images">
-<meta name="twitter:description" content="96.3% of the most-pulled Docker Hub images carry a known vulnerability. 66.8% of the distinct vulnerabilities found are seen by only one of three scanners.">
-<meta name="twitter:image" content="https://chimangoscan.github.io/chimangoscan-page/og.png">
-
-<meta name="citation_title" content="Vulnerabilities, Secrets and Misconfiguration in the Highest-Exposure Docker Hub Images">
-<meta name="citation_author" content="Kapelinski, Cristhian">
-<meta name="citation_author" content="Machado, Beatriz">
-<meta name="citation_author" content="Kreutz, Diego">
-<meta name="citation_publication_date" content="2026/08/02">
-<meta name="citation_arxiv_id" content="2608.02669">
-<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.02669">
-
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#12545a">
+<link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<a class="pular" href="#conteudo" data-t="pular">Skip to content</a>
 
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="hero">
-  <div class="wrap hero-grid">
-
-    <div class="hero-text">
-      <p class="eyebrow">arXiv:2608.02669&nbsp; ·&nbsp; cs.CR&nbsp; ·&nbsp; 2 August 2026</p>
-
-      <h1>Vulnerabilities, Secrets and Misconfiguration in the Highest-Exposure Docker&nbsp;Hub Images</h1>
-
-      <p class="authors">
-        Cristhian Kapelinski &nbsp;·&nbsp; Beatriz Machado &nbsp;·&nbsp; Diego Kreutz
-      </p>
-      <p class="affil">AI Horizon Labs, Federal University of Pampa (UNIPAMPA), Alegrete, Brazil</p>
-
-      <p class="thesis">
-        We scanned the <strong>52,895</strong> Docker Hub images that <strong>84.7%</strong> of all
-        recorded pulls depend on &mdash; with six scanners instead of one.
-        <strong>96.3%</strong> carry a known vulnerability. And <strong>66.8%</strong> of the distinct
-        vulnerabilities found are reported by only one of the three vulnerability scanners,
-        so the posture a single tool reports is largely a property of that tool.
-      </p>
-
-      <nav class="actions" aria-label="Paper and artifacts">
-        <a class="btn btn-primary" href="https://arxiv.org/pdf/2608.02669">Read the PDF</a>
-        <a class="btn" href="https://arxiv.org/abs/2608.02669">arXiv page</a>
-        <a class="btn" href="https://github.com/ChimangoScan/chimangoscan">Pipeline &amp; dataset</a>
-        <a class="btn" href="#cite">BibTeX</a>
-      </nav>
-      <p class="meta-line">12 pages · 10 figures · 10 tables · cs.CR, cs.AI, cs.CY, cs.OS, cs.SE</p>
-    </div>
-
-    <figure class="stack">
-      <figcaption class="stack-head">
-        <span class="tag">The mechanism</span>
-        One flaw in one reused layer
-      </figcaption>
-
-      <div class="slabs">
-        <div class="slab slab-4">
-          <span class="slab-n">47.3%</span>
-          <span class="slab-l">of the corpus's total exposure sits on images carrying it</span>
-        </div>
-        <div class="slab slab-3">
-          <span class="slab-n">1,129,391</span>
-          <span class="slab-l">distinct downstream images inherit the vulnerable layer</span>
-        </div>
-        <div class="slab slab-2">
-          <span class="slab-n">23,013</span>
-          <span class="slab-l">images resolved in the layer graph carry it directly</span>
-        </div>
-        <div class="slab slab-base">
-          <span class="slab-n">CVE-2026-27171</span>
-          <span class="slab-l"><code>zlib</code> &nbsp;·&nbsp; High</span>
-        </div>
-      </div>
-
-      <p class="stack-note">
-        Propagation factor <strong>49.1</strong>. Downstream counts are lower bounds: Stage&nbsp;II
-        resolved 44% of the crawl, so the true reach is at least this large.
-      </p>
-    </figure>
-
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="ChimangoScan" >
+    <img src="assets/logos/chimangoscan.png" alt="" width="34" height="34">
+    <span>ChimangoScan</span>
+  </a>
+  <nav aria-label="Sections" data-ta="nav-rotulo">
+    <a href="#heranca" data-t="nav-heranca">Inheritance</a>
+    <a href="#metodo" data-t="nav-metodo">Pipeline</a>
+    <a href="#achados" data-t="nav-achados">Findings</a>
+    <a href="#video" data-t="nav-video">Video</a>
+    <a href="#autores" data-t="nav-autores">Authors</a>
+    <a href="#citar" data-t="nav-citar">BibTeX</a>
+  </nav>
+  <div class="linguas" role="group" aria-label="Language" data-ta="linguas-rotulo">
+    <span class="linguas-ic" data-icone="globe" aria-hidden="true"></span>
+    <button type="button" data-lingua="en" aria-pressed="true" title="English" lang="en">EN</button>
+    <button type="button" data-lingua="pt" aria-pressed="false" title="Português" lang="pt-BR">PT</button>
+    <button type="button" data-lingua="es" aria-pressed="false" title="Español" lang="es">ES</button>
   </div>
+  <a class="botao botao-cheio botao-topo" href="https://arxiv.org/pdf/2608.02669" data-icone="file-text"><span data-t="botao-artigo">Paper</span></a>
 </header>
 
-<main id="main">
+<main id="conteudo">
 
-  <section class="band" id="abstract">
-    <div class="wrap narrow">
-      <h2 class="seam"><span class="mark" aria-hidden="true"></span>Abstract</h2>
-      <p class="abstract">
-        Docker Hub is the registry underneath most container deployments, and a flaw in a widely
-        reused base image is inherited by every image built on it. Prior ecosystem-scale
-        measurements each rely on a single detector, leaving the tool-dependence of their counts
-        unquantified, while the studies that do compare scanners use samples of tens to hundreds of
-        images. We present ChimangoScan, a pipeline that crawls the Docker Hub namespace
-        (12,716,568 repositories, 663.8 billion cumulative pulls), reconstructs the image layer
-        graph (54.4 million <code>IS_BASE_OF</code> edges), ranks images by an exposure score that
-        folds an image's own pull count and those of its entire downstream subtree into one scalar,
-        and scans the 52,895 highest-exposure repositories (84.7% of all recorded pulls) with six
-        independent scanners, yielding 170.4 million findings. Vulnerabilities are near-universal:
-        96.3% of images carry a known package vulnerability, 93.4% a critical one, and 98.0% at
-        least one CIS Docker Benchmark misconfiguration. The posture a single tool reports is
-        largely an artifact of that tool: of 80.7 million distinct (vulnerability, package) groups,
-        66.8% are flagged by only one of the three vulnerability scanners and just 2.7% by all
-        three, and the best single scanner recovers 66.9%. TruffleHog flags a secret in 76.9% of
-        images, yet hand-labeling 1,100 random detections finds 99.7% are non-credentials. A single
-        zlib CVE reaches images carrying 47.3% of total corpus exposure and propagates to 1.13
-        million distinct downstream images, but exposure does not predict how vulnerable an image
-        is. We release the pipeline and the 283 GB dataset.
-      </p>
+<section class="abertura" id="inicio" aria-labelledby="titulo-principal">
+  <div class="abertura-texto">
+    <p class="sobretitulo">arXiv:2608.02669 &middot; cs.CR &middot; <span data-t="data">2 August 2026</span></p>
+    <h1 id="titulo-principal">Vulnerabilities, Secrets and Misconfiguration in the <span class="inteiro">Highest-Exposure</span> Docker&nbsp;Hub Images</h1>
+    <p class="lema" data-t="lema">Built on someone else&rsquo;s image, you inherit its flaws.</p>
+    <ul class="autores" aria-label="Authors" data-ta="autores-rotulo">
+      <li><a href="https://kapelinski.dev">Cristhian Kapelinski</a><a class="orcid" href="https://orcid.org/0009-0005-5750-022X" aria-label="ORCID, Cristhian Kapelinski" data-icone="orcid"></a></li>
+      <li><a href="https://inari18.github.io/">Beatriz Machado</a><a class="orcid" href="https://orcid.org/0009-0002-2750-0323" aria-label="ORCID, Beatriz Machado" data-icone="orcid"></a></li>
+      <li><a href="https://diegokreutz.github.io/">Diego Kreutz</a><a class="orcid" href="https://orcid.org/0000-0003-0830-0238" aria-label="ORCID, Diego Kreutz" data-icone="orcid"></a></li>
+    </ul>
+    <p class="afiliacao"><img src="assets/logos/unipampa.png" alt="" width="22" height="22"> <span data-t="afiliacao">AI Horizon Labs, Federal University of Pampa (UNIPAMPA), Alegrete, Brazil</span></p>
+    <div class="acoes">
+      <a class="botao botao-cheio" href="https://arxiv.org/pdf/2608.02669" data-icone="file-text"><span data-t="botao-artigo">Paper</span> <small>PDF</small></a>
+      <a class="botao" href="https://arxiv.org/abs/2608.02669" data-icone="book-open"><span>arXiv</span></a>
+      <a class="botao" href="https://github.com/ChimangoScan/chimangoscan" data-icone="code-xml"><span data-t="botao-codigo">Code</span></a>
+      <a class="botao" href="https://github.com/ChimangoScan/chimangoscan/releases/tag/dataset-v1" data-icone="database"><span data-t="botao-dados">Dataset</span> <small>283&nbsp;GB</small></a>
+      <a class="botao" href="#video" data-icone="play"><span data-t="botao-video">Video</span></a>
+      <a class="botao" href="#citar" data-icone="quote"><span>BibTeX</span></a>
     </div>
-  </section>
+  </div>
 
-  <section class="band band-alt" id="corpus">
-    <div class="wrap">
-      <h2 class="seam"><span class="mark" aria-hidden="true"></span>The corpus</h2>
-      <p class="lede">
-        A crawl of the whole public namespace, a layer graph built on top of it, and a scan
-        campaign aimed at the images the ecosystem actually depends on.
-      </p>
-
-      <ol class="funnel">
-        <li>
-          <span class="fn-n">12,716,568</span>
-          <span class="fn-l">public repositories enumerated, from 2,051,801 prefix queries</span>
-        </li>
-        <li>
-          <span class="fn-n">663,779,362,551</span>
-          <span class="fn-l">cumulative historical pulls recorded across those repositories</span>
-        </li>
-        <li>
-          <span class="fn-n">7,416,671</span>
-          <span class="fn-l">image digests resolved from 5,601,045 repositories and 6,399,608 tags</span>
-        </li>
-        <li>
-          <span class="fn-n">54,382,383</span>
-          <span class="fn-l"><code>IS_BASE_OF</code> layer edges over 84.7 M layer nodes, in Neo4j</span>
-        </li>
-        <li class="fn-key">
-          <span class="fn-n">52,895</span>
-          <span class="fn-l">highest-exposure repositories scanned &mdash; 84.7% of all recorded pulls</span>
-        </li>
-        <li class="fn-key">
-          <span class="fn-n">170,373,044</span>
-          <span class="fn-l">findings from six independent scanners</span>
-        </li>
-      </ol>
+  <div class="palco" id="palco">
+    <canvas id="arvore" role="img" data-ta="arvore-rotulo" aria-label="Engraved tree. The image alpine at the root, the images built on it as branches and containers, and a red flaw in its zlib layer running up into a large part of the family."></canvas>
+    <div class="rotulos" id="rotulos" aria-hidden="true">
+      <span class="rotulo rotulo-base" data-ancora="alpine"><b>alpine</b><small data-t="rotulo-alpine">the ancestor image</small></span>
+      <span class="rotulo rotulo-zlib" data-ancora="zlib"><b>zlib</b><small data-t="rotulo-zlib">the flawed layer</small></span>
+      <span class="faixa" data-ancora="familia">
+        <svg class="faixa-fio" width="1" height="1" aria-hidden="true"><path d="M0 0 C 25 -30, 55 -46, 98 -48" /></svg>
+        <span class="faixa-texto"><b class="contador" data-ate="1129391">1,129,391</b><span data-t="faixa">descendant images inherited&nbsp;it</span></span>
+      </span>
     </div>
-  </section>
+    <p class="legenda-palco"><span class="selo-esquema" data-t="esquema">Schematic</span> <span data-t="legenda-palco">One flaw in zlib (CVE-2026-27171), in a reused layer, reaches 1,129,391 distinct downstream images. Drag to turn the tree.</span></p>
+    <button class="replay" type="button" id="replay" data-icone="rotate-ccw"><span data-t="replay">Grow it again</span></button>
+  </div>
+</section>
 
-  <section class="band" id="findings">
-    <div class="wrap">
-      <h2 class="seam"><span class="mark" aria-hidden="true"></span>What the scan found</h2>
-      <p class="lede">
-        Prevalence at the top of the ranking is near-universal. Shares are of the 52,895 scanned
-        repositories.
-      </p>
+<section class="resumo" id="resumo" aria-labelledby="t-resumo">
+  <h2 id="t-resumo"><span data-t="resumo-titulo">Abstract</span></h2>
+  <p data-t="resumo">Docker Hub is the registry underneath most container deployments, and a flaw in a widely reused base image is inherited by every image built on it. Prior ecosystem-scale measurements each rely on a single detector, leaving the tool-dependence of their counts unquantified, while the studies that do compare scanners use samples of tens to hundreds of images. We present ChimangoScan, a pipeline that crawls the Docker Hub namespace (12,716,568 repositories, 663.8 billion cumulative pulls), reconstructs the image layer graph (54.4 million IS_BASE_OF edges), ranks images by an exposure score that folds an image's own pull count and those of its entire downstream subtree into one scalar, and scans the 52,895 highest-exposure repositories (84.7% of all recorded pulls) with six independent scanners, yielding 170.4 million findings. Vulnerabilities are near-universal: 96.3% of images carry a known package vulnerability, 93.4% a critical one, and 98.0% at least one CIS Docker Benchmark misconfiguration. The posture a single tool reports is largely an artifact of that tool: of 80.7 million distinct (vulnerability, package) groups, 66.8% are flagged by only one of the three vulnerability scanners and just 2.7% by all three, and the best single scanner recovers 66.9%. TruffleHog flags a secret in 76.9% of images, yet hand-labeling 1,100 random detections finds 99.7% are non-credentials. A single zlib CVE reaches images carrying 47.3% of total corpus exposure and propagates to 1.13 million distinct downstream images, but exposure does not predict how vulnerable an image is. We release the pipeline and the 283 GB dataset.</p>
+</section>
 
-      <div class="cards">
-        <div class="card">
-          <p class="card-n">96.3%</p>
-          <p class="card-l">carry at least one known package vulnerability</p>
-          <p class="card-s">50,957 images. Only 3.7% are clean.</p>
-        </div>
-        <div class="card">
-          <p class="card-n">93.4%</p>
-          <p class="card-l">ship a critical-severity vulnerability</p>
-          <p class="card-s">49,392 images; 95.5% ship a high-severity one.</p>
-        </div>
-        <div class="card">
-          <p class="card-n">98.0%</p>
-          <p class="card-l">fail at least one CIS Docker Benchmark check</p>
-          <p class="card-s">51,853 images. 94.1% have no <code>HEALTHCHECK</code> instruction and 79.1% run without a dedicated user.</p>
-        </div>
-        <div class="card">
-          <p class="card-n">885</p>
-          <p class="card-l">merged vulnerability findings in the median image</p>
-          <p class="card-s">Mean 2,679; 99th percentile 20,109; maximum 113,166.</p>
-        </div>
-      </div>
+<section class="capitulo capitulo-largo" id="heranca" aria-labelledby="t-heranca">
+  <div class="capitulo-texto">
+    <p class="numero-cap">I</p>
+    <h2 id="t-heranca" data-t="heranca-titulo">You ship someone else&rsquo;s image.</h2>
+    <p data-t="heranca-p1">One line in a Dockerfile, <code>FROM python:3.12</code>, pulls an image someone else published into production, unmodified. Every flaw in its layers comes along.</p>
+    <p data-t="heranca-p2"><strong>alpine</strong> draws <strong>11.8 billion</strong> pulls of its own. Images built on its layers add about <strong>71 billion</strong> more. So a critical flaw in alpine reaches about <strong>83 billion</strong> pulls.</p>
+  </div>
+  <figure class="capitulo-figura figura-cap" id="fig-heranca" data-cap="heranca"></figure>
+</section>
 
-      <h3 class="sub">141,683,960 package-vulnerability findings, by severity</h3>
-      <div class="ribbon" role="img" aria-label="Severity distribution of package-vulnerability findings: critical 5.2 percent, high 25.2 percent, medium 46.4 percent, low 13.7 percent, informational 7.0 percent, unrated 2.5 percent.">
-        <span class="seg sev-crit" style="width:5.2%"></span>
-        <span class="seg sev-high" style="width:25.2%"></span>
-        <span class="seg sev-med"  style="width:46.4%"></span>
-        <span class="seg sev-low"  style="width:13.7%"></span>
-        <span class="seg sev-info" style="width:7.0%"></span>
-        <span class="seg sev-unk"  style="width:2.5%"></span>
-      </div>
-      <ul class="key" aria-hidden="true">
-        <li><i class="sev-crit"></i>Critical 5.2%</li>
-        <li><i class="sev-high"></i>High 25.2%</li>
-        <li><i class="sev-med"></i>Medium 46.4%</li>
-        <li><i class="sev-low"></i>Low 13.7%</li>
-        <li><i class="sev-info"></i>Informational 7.0%</li>
-        <li><i class="sev-unk"></i>Unrated 2.5%</li>
-      </ul>
-      <p class="note">
-        Critical and high together come to <strong>43.1 million</strong> severe findings. Counts are
-        merged across scanners and deliberately not deduplicated &mdash; that is what makes the
-        disagreement below measurable.
-      </p>
-    </div>
-  </section>
+<section class="capitulo capitulo-largo" id="antes" aria-labelledby="t-antes">
+  <div class="capitulo-texto">
+    <p class="numero-cap">II</p>
+    <h2 id="t-antes" data-t="antes-titulo">Every big measurement trusted one scanner.</h2>
+    <p data-t="antes-p">Ecosystem-scale studies of Docker Hub each used a single detector. The studies that compared scanners looked at <strong>44</strong> and <strong>380</strong> images.</p>
+  </div>
+  <figure class="capitulo-figura figura-cap" id="fig-antes" data-cap="antes"></figure>
+</section>
 
-  <section class="band band-alt" id="scanners">
-    <div class="wrap">
-      <h2 class="seam"><span class="mark" aria-hidden="true"></span>The scanner is part of the measurement</h2>
-      <p class="lede">
-        Every image was scanned by all three vulnerability scanners. Grouping the findings within
-        each image by (vulnerability, package) gives <strong>80.7 million</strong> distinct groups.
-      </p>
+<section class="capitulo capitulo-largo" id="metodo" aria-labelledby="t-metodo">
+  <div class="capitulo-texto">
+    <p class="numero-cap">III</p>
+    <h2 id="t-metodo" data-t="metodo-titulo">How we traced the family.</h2>
+  </div>
+  <figure class="figura-cap figura-larga" id="fig-metodo" data-cap="metodo"></figure>
+</section>
 
-      <div class="split">
-        <div class="split-a">
-          <div class="stat-row">
-            <p class="stat-n sev-crit-t">66.8%</p>
-            <p class="stat-l">of distinct groups are reported by <strong>only one</strong> of the three scanners</p>
-          </div>
-          <div class="stat-row">
-            <p class="stat-n">2.7%</p>
-            <p class="stat-l">are reported by <strong>all three</strong></p>
-          </div>
-          <div class="stat-row">
-            <p class="stat-n">66.9%</p>
-            <p class="stat-l">is all the <strong>best single scanner</strong> recovers &mdash; a one-tool measurement misses about one distinct vulnerability in three</p>
-          </div>
-        </div>
+<section class="capitulo capitulo-largo" id="achados" aria-labelledby="t-achados">
+  <div class="capitulo-texto">
+    <p class="numero-cap">IV</p>
+    <h2 id="t-achados" data-t="achados-titulo">Near-universal.</h2>
+    <p data-t="achados-p">Shares of the 52,895 scanned repositories. The median image carries <strong>885</strong> merged findings.</p>
+  </div>
+  <figure class="capitulo-figura figura-cap" id="fig-achados" data-cap="achados"></figure>
+</section>
 
-        <div class="split-b">
-          <h3 class="sub">Findings emitted, three vulnerability scanners</h3>
-          <dl class="bars">
-            <div class="bar-row">
-              <dt>Grype</dt>
-              <dd><span class="track" aria-hidden="true"><span class="bar" style="width:100%"></span></span><b>59,061,336</b></dd>
-            </div>
-            <div class="bar-row">
-              <dt>Trivy</dt>
-              <dd><span class="track" aria-hidden="true"><span class="bar" style="width:76.1%"></span></span><b>44,957,561</b></dd>
-            </div>
-            <div class="bar-row">
-              <dt>OSV-Scanner</dt>
-              <dd><span class="track" aria-hidden="true"><span class="bar" style="width:64.4%"></span></span><b>38,046,373</b></dd>
-            </div>
-          </dl>
-          <p class="note">
-            A <strong>1.55&times;</strong> spread in volume between the highest and lowest, over
-            identical inputs. The other three scanners measure different things: Syft inventoried
-            23,151,449 software components, TruffleHog reported 4,921,296 secret hits, Dockle
-            235,029 misconfigurations.
-          </p>
+<section class="capitulo capitulo-largo" id="scanners" aria-labelledby="t-scanners">
+  <div class="capitulo-texto">
+    <p class="numero-cap">V</p>
+    <h2 id="t-scanners" data-t="scanners-titulo">Three scanners, three different answers.</h2>
+    <p data-t="scanners-p1">Grouped by vulnerability and package, the three vulnerability scanners found <strong>80.7 million</strong> distinct issues. <strong>66.8%</strong> were reported by only one of them, and just <strong>2.7%</strong> by all three.</p>
+    <p data-t="scanners-p2">The best single scanner recovers <strong>66.9%</strong>. A one-tool audit misses about one vulnerability in three.</p>
+  </div>
+  <figure class="capitulo-figura figura-cap" id="fig-scanners" data-cap="scanners"></figure>
+</section>
 
-          <h3 class="sub">Share of images scanned without error</h3>
-          <dl class="bars">
-            <div class="bar-row">
-              <dt>TruffleHog</dt>
-              <dd><span class="track" aria-hidden="true"><span class="bar" style="width:98.8%"></span></span><b>98.8%</b></dd>
-            </div>
-            <div class="bar-row">
-              <dt>Dockle</dt>
-              <dd><span class="track" aria-hidden="true"><span class="bar" style="width:98.0%"></span></span><b>98.0%</b></dd>
-            </div>
-            <div class="bar-row">
-              <dt>Syft</dt>
-              <dd><span class="track" aria-hidden="true"><span class="bar" style="width:97.7%"></span></span><b>97.7%</b></dd>
-            </div>
-            <div class="bar-row">
-              <dt>Grype</dt>
-              <dd><span class="track" aria-hidden="true"><span class="bar" style="width:96.4%"></span></span><b>96.4%</b></dd>
-            </div>
-            <div class="bar-row">
-              <dt>OSV-Scanner</dt>
-              <dd><span class="track" aria-hidden="true"><span class="bar" style="width:94.6%"></span></span><b>94.6%</b></dd>
-            </div>
-            <div class="bar-row bar-flag">
-              <dt>Trivy</dt>
-              <dd><span class="track" aria-hidden="true"><span class="bar" style="width:79.9%"></span></span><b>79.9%</b></dd>
-            </div>
-          </dl>
-        </div>
-      </div>
+<section class="capitulo" id="segredos" aria-labelledby="t-segredos">
+  <div class="capitulo-texto">
+    <p class="numero-cap">VI</p>
+    <h2 id="t-segredos" data-t="segredos-titulo">An alarm is not a secret.</h2>
+    <p data-t="segredos-p">TruffleHog flags a secret in <strong>76.9%</strong> of images. We hand-labeled <strong>1,100</strong> random detections. <strong>3</strong> looked like real credentials that could still be live. <strong>1,097</strong>, or <strong>99.7%</strong>, did not. They were package checksums, OS metadata, test fixtures and documentation examples.</p>
+  </div>
+  <figure class="capitulo-figura figura-cap" id="fig-segredos" data-cap="segredos"></figure>
+</section>
 
-      <p class="callout">
-        <strong>Trivy failed on 10,614 invocations</strong>, four in five of them timing out on the
-        tool's own local cache lock rather than on anything about the image. A measurement relying
-        on Trivy alone would silently miss roughly one image in five.
-      </p>
-    </div>
-  </section>
+<section class="capitulo" id="alcance" aria-labelledby="t-alcance">
+  <div class="capitulo-texto">
+    <p class="numero-cap">VII</p>
+    <h2 id="t-alcance" data-t="alcance-titulo">Where a flaw does the most damage.</h2>
+    <p data-t="alcance-p1"><strong>CVE-2026-27171</strong> in zlib sits in <strong>44.9%</strong> of the scanned images, and those images carry <strong>47.3%</strong> of all exposure. Through the layer graph it reaches <strong>1,129,391</strong> distinct downstream images, <strong>49.1</strong> for every image that carries it directly.</p>
+    <p data-t="alcance-p2">Popular is not better maintained. Pull count and vulnerability count are uncorrelated (Spearman &rho;&nbsp;=&nbsp;&minus;0.01).</p>
+  </div>
+  <figure class="capitulo-figura figura-cap" id="fig-alcance" data-cap="alcance"></figure>
+</section>
 
-  <section class="band" id="secrets">
-    <div class="wrap">
-      <h2 class="seam"><span class="mark" aria-hidden="true"></span>Secrets: a detector rate is not a secret rate</h2>
+<section class="capitulo" id="tempo" aria-labelledby="t-tempo">
+  <div class="capitulo-texto">
+    <p class="numero-cap">VIII</p>
+    <h2 id="t-tempo" data-t="tempo-titulo">Nine years later, still near-universal.</h2>
+    <p data-t="tempo-p">Share of images with a known vulnerability in each study. Shu 2017, above 80%. Liu 2020, above 64% of community images. Mills 2023, 98.4%. Dr. Docker 2025, 93.7%. This work, 96.3%.</p>
+  </div>
+  <figure class="capitulo-figura figura-cap" id="fig-tempo" data-cap="tempo"></figure>
+</section>
 
-      <div class="split">
-        <div class="split-a">
-          <ol class="steps">
-            <li><b>76.9%</b><span>of images have at least one TruffleHog hit &mdash; 40,667 images, 4.9 M findings</span></li>
-            <li><b>1,100</b><span>detections drawn at random and classified by hand, every one of them</span></li>
-            <li><b>3</b><span>were plausible live credentials: a service-account key, an SSH host key, and an access token in an application log</span></li>
-            <li class="step-end"><b>99.7%</b><span>of the sample were non-credentials &mdash; 1,097 of 1,100, Wilson 95% CI 99.2 to 99.9%</span></li>
-          </ol>
-        </div>
-        <div class="split-b">
-          <p>
-            About 60% of the hits are package checksums and operating-system metadata; the rest are
-            test fixtures, dependency caches, documentation examples, placeholders, and binary or
-            locale artifacts. Every <code>PrivateKey</code> detection but the service-account key
-            landed in a crypto-library self-test, an SSH or TLS fixture, or a shared object.
-          </p>
-          <p>
-            The count per image is heavy-tailed as well: the median image carries 13 detector hits,
-            the 99th percentile 1,230, and the worst image 19,856.
-          </p>
-          <p class="note">
-            The practical consequence in the paper: raw secret detections should not gate a
-            deployment. A validation step has to come first.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="capitulo" id="fazer" aria-labelledby="t-fazer">
+  <div class="capitulo-texto">
+    <p class="numero-cap">IX</p>
+    <h2 id="t-fazer" data-t="fazer-titulo">What to do with it.</h2>
+  </div>
+  <ul class="praticas" data-anima>
+    <li data-icone="boxes"><span data-t="fazer-1">Run at least two vulnerability scanners backed by different databases.</span></li>
+    <li data-icone="git-branch"><span data-t="fazer-2">Fix base images in exposure order, the flaws that reach the most pulls first.</span></li>
+    <li data-icone="key-round"><span data-t="fazer-3">Validate secret detections before they gate a deployment.</span></li>
+    <li data-icone="shield-alert"><span data-t="fazer-4">Enforce the cheap checks in CI, a non-root user and a HEALTHCHECK.</span></li>
+  </ul>
+</section>
 
-  <section class="band band-alt" id="exposure">
-    <div class="wrap">
-      <h2 class="seam"><span class="mark" aria-hidden="true"></span>Exposure says where, not how bad</h2>
-      <p class="lede">
-        Exposure folds an image's own pull count and those of every image inheriting its layers into
-        one score. It ranks reach. It does not predict vulnerability.
-      </p>
+<section class="capitulo capitulo-largo" id="video" aria-labelledby="t-video">
+  <div class="capitulo-texto">
+    <h2 id="t-video" data-t="video-titulo">The paper in about three minutes.</h2>
+  </div>
+  <div class="moldura-video">
+    <video id="filme" controls preload="metadata" playsinline poster="assets/video/chimangoscan-en.jpg">
+      <source src="assets/video/chimangoscan-en.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="assets/video/chimangoscan-en.vtt" default>
+    </video>
+  </div>
+</section>
 
-      <div class="cards cards-3">
-        <div class="card">
-          <p class="card-n">&rho; = &minus;0.01</p>
-          <p class="card-l">Spearman correlation, pull count against distinct vulnerability count</p>
-          <p class="card-s">&minus;0.02 for exposure against vulnerability count, &minus;0.04 against critical count. All negligible.</p>
-        </div>
-        <div class="card">
-          <p class="card-n">369</p>
-          <p class="card-l">median vulnerabilities in the highest-exposure decile</p>
-          <p class="card-s">No clear trend across deciles; critical prevalence stays near 93% throughout.</p>
-        </div>
-        <div class="card">
-          <p class="card-n">~83 B</p>
-          <p class="card-l">pulls a critical flaw in <code>alpine</code> would reach</p>
-          <p class="card-s">11.8 B of its own pulls, plus roughly 71 B from images built on its layers.</p>
-        </div>
-      </div>
+<section class="capitulo capitulo-largo" id="autores" aria-labelledby="t-autores">
+  <div class="capitulo-texto">
+    <h2 id="t-autores" data-t="autores-titulo">Authors</h2>
+    <p class="afiliacao-grande"><img src="assets/logos/unipampa.png" alt="" width="34" height="34"> <span data-t="afiliacao">AI Horizon Labs, Federal University of Pampa (UNIPAMPA), Alegrete, Brazil</span></p>
+  </div>
+  <ul class="cartoes-autores" id="lista-autores"></ul>
+</section>
 
-      <p class="note">
-        The images the ecosystem most depends on are not better maintained &mdash; but a flaw in one
-        of them travels much further. That gap between affected-image count and exposure share is
-        what the score is for: it gives registry operators and platform teams a remediation order.
-      </p>
-    </div>
-  </section>
-
-  <section class="band" id="pipeline">
-    <div class="wrap">
-      <h2 class="seam"><span class="mark" aria-hidden="true"></span>How ChimangoScan works</h2>
-      <p class="lede">Three stages. Stages I and II in Go, Stage III in Python.</p>
-
-      <ol class="stages">
-        <li>
-          <p class="st-k">Stage I</p>
-          <h3>Repository discovery</h3>
-          <p>
-            The Docker Hub Search API caps any query at 10,000 results, so the crawler walks a
-            prefix trie of repository names: 38 single-character seeds, and any prefix that returns
-            the ceiling is expanded into its 38 children, shortest first. Distributed, resumable,
-            and run over several months in 2026.
-          </p>
-          <p class="st-d">2,051,801 prefix queries &nbsp;·&nbsp; 12,716,568 repositories &nbsp;·&nbsp; median 62 pulls, and 113 repositories draw 60.6% of all pulls</p>
-        </li>
-        <li>
-          <p class="st-k">Stage II</p>
-          <h3>Image resolution and the layer graph</h3>
-          <p>
-            Each repository is claimed exclusively from a shared pool, resolved into tags and
-            manifests, pulled, and decomposed into its ordered filesystem layers. Layer nodes carry
-            an ancestry hash, so identical content with a different history stays distinct and each
-            layer has at most one parent &mdash; the graph is a forest of out-trees.
-          </p>
-          <p class="st-d">5,601,045 repositories resolved (44.05% of the crawl) &nbsp;·&nbsp; 6,399,608 tags &nbsp;·&nbsp; 7,416,671 digests &nbsp;·&nbsp; 54,382,383 edges</p>
-        </li>
-        <li>
-          <p class="st-k">Stage III</p>
-          <h3>The six-scanner scan</h3>
-          <p>
-            Workers take the exposure-ordered queue, pull each image pinned by digest, and run six
-            static scanners across four dimensions: software inventory (Syft); package
-            vulnerabilities from three separate databases (Trivy, Grype, OSV-Scanner);
-            misconfiguration against the CIS Docker Benchmark (Dockle); and hardcoded secrets
-            (TruffleHog). Per-scanner adapters normalise output to one six-level severity scale.
-          </p>
-          <p class="st-d">13 commodity x86-64 workers &nbsp;·&nbsp; <code>linux/amd64</code> only &nbsp;·&nbsp; median 117 s per image &nbsp;·&nbsp; 52,624 distinct CVEs detected</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band band-alt" id="artifacts">
-    <div class="wrap">
-      <h2 class="seam"><span class="mark" aria-hidden="true"></span>Code and data</h2>
-      <p class="lede">
-        The pipeline and the full <strong>283</strong> GB dataset are released: 192 GB of per-image
-        scan reports, 65.9 GB of Neo4j layer graph, and 24.9 GB of MongoDB crawl.
-      </p>
-
-      <div class="links">
-        <a class="link-card" href="https://github.com/ChimangoScan/chimangoscan">
-          <span class="lc-k">Reproduction artifact</span>
-          <span class="lc-t">ChimangoScan/chimangoscan</span>
-          <span class="lc-d">The pipeline behind this paper: the crawl and layer-graph stages, the six-scanner scan, and the scripts that regenerate every figure and table.</span>
-        </a>
-        <a class="link-card" href="https://github.com/ChimangoScan/chimango-baseline">
-          <span class="lc-k">Companion artifact</span>
-          <span class="lc-t">ChimangoScan/chimango-baseline</span>
-          <span class="lc-d">The uniform random-sample study run on the same pipeline and the same crawl &mdash; the population-level control for an exposure-ranked corpus.</span>
-        </a>
-        <a class="link-card" href="https://arxiv.org/abs/2608.02669">
-          <span class="lc-k">Preprint</span>
-          <span class="lc-t">arXiv:2608.02669</span>
-          <span class="lc-d">Full text, 12 pages, with all 10 figures and 10 tables.</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="limits">
-    <div class="wrap narrow">
-      <h2 class="seam"><span class="mark" aria-hidden="true"></span>What this does not measure</h2>
-      <ul class="limits">
-        <li>The corpus is the <strong>top of the exposure ranking</strong>, not a random sample. It describes the most consequential images, not the average one &mdash; and it is not an upper bound, because exposure does not predict vulnerability.</li>
-        <li>The 76.9% secret figure counts <strong>raw detector hits</strong>, 99.7% of them non-credentials by hand-labeling.</li>
-        <li>Reported vulnerabilities are <strong>static scanner findings</strong>, not confirmed exploitable.</li>
-        <li>Per-image counts are merged across scanners, not deduplicated, which is why medians are reported. The unit is one <code>latest</code> image per repository; deduplicating to 51,751 distinct digests leaves the results unchanged.</li>
-        <li>Only <code>linux/amd64</code> was scanned, and Stage II resolved 44% of the crawl, so the propagation counts are <strong>lower bounds</strong>.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="band band-alt" id="cite">
-    <div class="wrap narrow">
-      <h2 class="seam"><span class="mark" aria-hidden="true"></span>Cite this work</h2>
-      <pre class="bib"><code>@misc{kapelinski2026highestexposure,
-  title         = {Vulnerabilities, Secrets and Misconfiguration in the
-                   Highest-Exposure Docker Hub Images},
-  author        = {Kapelinski, Cristhian and Machado, Beatriz and Kreutz, Diego},
-  year          = {2026},
-  eprint        = {2608.02669},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CR},
-  url           = {https://arxiv.org/abs/2608.02669}
-}</code></pre>
-    </div>
-  </section>
+<section class="capitulo capitulo-largo" id="citar" aria-labelledby="t-citar">
+  <div class="capitulo-texto">
+    <h2 id="t-citar" data-t="citar-titulo">Cite</h2>
+  </div>
+  <div class="bibtex">
+    <button type="button" class="botao copiar" id="copiar" data-icone="copy"><span data-t="copiar">Copy BibTeX</span></button>
+    <pre><code id="bibtex-texto"></code></pre>
+  </div>
+  <div class="relacionados">
+    <h3 data-t="relacionados-titulo">Companion papers on the same pipeline</h3>
+    <ul id="lista-relacionados"></ul>
+  </div>
+</section>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <p class="foot-a">
-      <strong>ChimangoScan</strong><br>
-      AI Horizon Labs, Federal University of Pampa (UNIPAMPA), Alegrete, Brazil
-    </p>
-    <p class="foot-b">
-      Cristhian Kapelinski &nbsp;·&nbsp; Beatriz Machado &nbsp;·&nbsp; Diego Kreutz<br>
-      <a href="https://arxiv.org/abs/2608.02669">arXiv:2608.02669</a> &nbsp;·&nbsp;
-      <a href="https://github.com/ChimangoScan/chimangoscan">Source and dataset</a>
-    </p>
-  </div>
+<footer class="rodape">
+  <p data-t="rodape-1"><strong>Notes.</strong> The scanned corpus is the top of the exposure ranking, not a random sample. One <code>latest</code> tag per repository, <code>linux/amd64</code> only. Downstream counts are lower bounds, because the layer graph covers the 44% of the crawl resolved so far. The tree at the top is a schematic.</p>
+  <p data-t="rodape-2">Every number on this page comes from the paper, <a href="https://arxiv.org/abs/2608.02669">arXiv:2608.02669</a>. Code under the MIT license, dataset under CC BY 4.0.</p>
 </footer>
 
+<script src="js/fatos.js"></script>
+<script src="js/icones.js"></script>
+<script src="js/textos.js"></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

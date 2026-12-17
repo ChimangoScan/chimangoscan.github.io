@@ -2,74 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ChimangoScan — Open Graph card source (1200x630)</title>
+<title>Link preview card (1200x630), rendered into og.png</title>
+<link rel="stylesheet" href="css/site.css">
 <style>
-  :root {
-    --stratum: #e8ecf1; --slab: #fff; --ink: #0e1319; --ink-2: #4f5b69;
-    --seam: #c9d2dc; --anchor: #0c4a5a; --anchor-2: #2e6c7e; --anchor-3: #7fa3ad;
-    --sev-high: #9e1b32; --sev-crit: #5e0b2b;
-    --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; }
-  .card {
-    width: 1200px; height: 630px; overflow: hidden;
-    background: linear-gradient(180deg, #f2f5f8 0%, var(--stratum) 100%);
-    font-family: var(--sans); color: var(--ink);
-    padding: 58px 64px; display: flex; flex-direction: column;
-    border-bottom: 10px solid var(--anchor);
-  }
-  .eyebrow {
-    font-family: var(--mono); font-size: 17px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--anchor); margin: 0 0 26px; font-weight: 600;
-  }
-  h1 {
-    font-family: var(--mono); font-weight: 700; font-size: 52px; line-height: 1.1;
-    letter-spacing: -0.03em; margin: 0 0 26px; max-width: 20ch;
-  }
-  .row { display: flex; gap: 46px; align-items: flex-end; margin-top: auto; }
-  .stats { display: flex; gap: 42px; }
-  .s-n { font-family: var(--mono); font-weight: 700; font-size: 46px; letter-spacing: -0.045em; line-height: 1; }
-  .s-l { font-size: 16px; color: var(--ink-2); margin-top: 8px; max-width: 15ch; line-height: 1.35; }
-  .slabs { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; margin-left: auto; }
-  .sl { height: 22px; border-radius: 2px; }
-  .sl1 { width: 250px; background: var(--anchor-3); }
-  .sl2 { width: 205px; background: var(--anchor-2); }
-  .sl3 { width: 160px; background: var(--anchor); }
-  .sl4 { width: 115px; background: var(--sev-high); }
-  .authors { font-family: var(--mono); font-size: 19px; font-weight: 600; margin: 0 0 6px; }
-  .affil { font-size: 16px; color: var(--ink-2); margin: 0; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 520px 1fr; }
+  .cartao-texto { padding: 52px 0 40px 56px; display: flex; flex-direction: column; justify-content: center; gap: 14px; position: relative; z-index: 2; }
+  .cartao-texto .sobretitulo { margin: 0; text-align: left; }
+  .cartao-texto h1 { font-size: 40px; text-align: left; margin: 0; max-width: none; line-height: 1.1; }
+  .cartao-texto .lema { margin: 0; text-align: left; font-size: 21px; }
+  .cartao-texto .lema::before, .cartao-texto .lema::after { display: none; }
+  .cartao-autores { margin: 6px 0 0; font-size: 18px; color: var(--sepia); }
+  .cartao-marca { display: flex; align-items: center; gap: 10px; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 10px; }
+  .moldura { position: absolute; inset: 14px; border: 1px solid var(--regua); outline: 1px solid var(--regua); outline-offset: -6px; pointer-events: none; z-index: 3; }
+  .palco-og { position: relative; }
+  #arvore { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .rotulos { position: absolute; inset: 0; pointer-events: none; }
 </style>
 </head>
 <body>
-<div class="card">
-  <p class="eyebrow">arXiv:2608.02669 &nbsp;·&nbsp; ChimangoScan</p>
-  <h1>Vulnerabilities, Secrets and Misconfiguration in the Highest-Exposure Docker Hub Images</h1>
-  <p class="authors">Cristhian Kapelinski · Beatriz Machado · Diego Kreutz</p>
-  <p class="affil">AI Horizon Labs, Federal University of Pampa (UNIPAMPA)</p>
-  <div class="row">
-    <div class="stats">
-      <div>
-        <div class="s-n">52,895</div>
-        <div class="s-l">images scanned, six scanners each</div>
-      </div>
-      <div>
-        <div class="s-n">96.3%</div>
-        <div class="s-l">carry a known vulnerability</div>
-      </div>
-      <div>
-        <div class="s-n">66.8%</div>
-        <div class="s-l">seen by only one of three scanners</div>
-      </div>
-    </div>
-    <div class="slabs">
-      <div class="sl sl1"></div>
-      <div class="sl sl2"></div>
-      <div class="sl sl3"></div>
-      <div class="sl sl4"></div>
-    </div>
-  </div>
+<div class="moldura"></div>
+<div class="cartao-texto">
+  <p class="sobretitulo">arXiv:2608.02669 &middot; cs.CR</p>
+  <h1>Vulnerabilities, Secrets and Misconfiguration in the Highest-Exposure Docker&nbsp;Hub Images</h1>
+  <p class="lema">Built on someone else&rsquo;s image, you inherit its flaws.</p>
+  <p class="cartao-autores">Cristhian Kapelinski, Beatriz Machado, Diego Kreutz</p>
+  <p class="cartao-marca"><img src="assets/logos/chimangoscan.png" alt="" width="30" height="30"> ChimangoScan</p>
 </div>
+<div class="palco-og">
+  <canvas id="arvore"></canvas>
+  <div class="rotulos" id="rotulos"></div>
+</div>
+<script type="module">
+  import { Arvore } from './js/arvore.js';
+  new Arvore(document.getElementById('arvore'), document.getElementById('rotulos'), { reduzido: true });
+</script>
 </body>
 </html>
