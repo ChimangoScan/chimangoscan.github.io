@@ -146,7 +146,7 @@ window.FATOS = {
     ["zlib", 84.3], ["openssl", 74.1], ["tar", 60.6], ["util-linux", 54.0], ["curl", 53.9] ],
   related: [                        // companion SBSeg 2026 papers on the same pipeline (kapelinski.dev dados.js)
     { title: "A Multi-Scanner Census of the Linux Operating-System Base Images of Docker Hub", venue: "SBSeg 2026",
-      paper: "https://doi.org/10.5753/sbseg.2026.28913", code: "https://github.com/ChimangoScan/os-census" },
+      paper: "https://chimangoscan.github.io/os-census-page/assets/paper/os-census.pdf", code: "https://github.com/ChimangoScan/os-census" },
     { title: "A Uniform Random-Sample Security Measurement of Docker Hub Images", venue: "SBSeg 2026",
-      paper: "https://doi.org/10.5753/sbseg.2026.28933", code: "https://github.com/ChimangoScan/chimango-baseline" } ]
+      paper: "https://chimangoscan.github.io/chimango-baseline-page/assets/paper/chimango-baseline.pdf", code: "https://github.com/ChimangoScan/chimango-baseline" } ]
 };
